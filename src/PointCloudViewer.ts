@@ -1,4 +1,4 @@
-import type { BrotliDecompress } from "@voxelkloud/format-potree";
+import type { NodeDecompress } from "@voxelkloud/core";
 import { createPointCloudView } from "@voxelkloud/view";
 import type {
   ColorMode,
@@ -78,7 +78,7 @@ export const PointCloudViewer = defineComponent({
     edl: { type: Object as PropType<EdlOptions>, default: undefined },
     /** Needed for BROTLI clouds; no browser exposes a brotli decoder to JS. */
     decompress: {
-      type: Function as PropType<BrotliDecompress>,
+      type: Function as PropType<NodeDecompress>,
       default: undefined,
     },
     /**

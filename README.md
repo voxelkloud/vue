@@ -20,6 +20,24 @@ import { PointCloudViewer } from "@voxelkloud/vue";
 </template>
 ```
 
+## Formats
+
+Potree works out of the box. COPC, EPT, 3D Tiles and single files (LAZ, E57, PLY,
+PCD, XYZ) are separate packages, so an app does not bundle a codec it never
+uses. Register the ones you want once, before the first render:
+
+```ts
+import { formats } from "@voxelkloud/loader";
+import { copcFormat } from "@voxelkloud/format-copc";
+
+formats.register(copcFormat);
+```
+
+`lod`, `quality` and the `edl` numbers move the running viewer. `colorMode`,
+`material`, `controls` and `sinkMode` rebuild it and keep the camera where it
+was. `@error` reports a cloud that failed to load as well as a renderer that
+failed to start. `url` takes an array to open several clouds in one scene.
+
 The same surface as [@voxelkloud/react](../react/README.md), over the same
 [@voxelkloud/view](../view/README.md). That symmetry is enforced by a test:
 every prop here must exist on the React binding, because the two adapters are
