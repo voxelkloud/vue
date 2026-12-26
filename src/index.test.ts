@@ -25,6 +25,7 @@ describe("@voxelkloud/vue module contract", () => {
       "PointCloudViewer",
       "VOXELKLOUD_VUE_VERSION",
       "usePointCloud",
+      "usePointClouds",
     ]);
   });
 
