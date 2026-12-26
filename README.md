@@ -48,4 +48,11 @@ all work, and holds the source and hierarchy in a `shallowRef` — deep
 reactivity would proxy megabytes of typed arrays and then hand the proxies to
 the GPU.
 
+## Capturing the canvas
+
+A still picture is not redrawn, so call `view.renderFrame()` right before
+`toDataURL()` or `drawImage()`, in the same task. Without it the capture can come
+out black, WebGL 2 included. After changing something the view only draws, such
+as a model you animate in its scene, call `view.invalidate()`.
+
 MIT.
