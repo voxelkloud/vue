@@ -109,9 +109,16 @@ export const PointCloudViewer = defineComponent({
     controls: { type: Boolean, default: true },
   },
   emits: {
-    /** Once per rendered frame, with the LIVE stats object. */
+    /**
+     * Once per animation frame, with the LIVE stats object, whether or not that
+     * frame had anything new to draw.
+     */
     stats: (_stats: ViewStats) => true,
-    /** Once the view exists, for imperative escape hatches. */
+    /**
+     * Once the view exists, for imperative escape hatches. A still picture is
+     * not redrawn: after changing something the view only draws, such as a model
+     * you animate in its scene, call `view.invalidate()`.
+     */
     ready: (_view: PointCloudView) => true,
     /** When a cloud fails to load, or the renderer fails to start. */
     error: (_error: unknown) => true,
@@ -251,7 +258,8 @@ export const PointCloudViewer = defineComponent({
         const tick = () => {
           raf = requestAnimationFrame(tick);
           tickControls?.();
-          view?.renderFrame();
+          // Draws only when the picture would change.
+          view?.renderIfNeeded();
           if (view !== undefined) emit("stats", view.stats);
         };
         raf = requestAnimationFrame(tick);
